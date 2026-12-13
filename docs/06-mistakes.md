@@ -1,0 +1,20 @@
+# Mistakes
+
+| What happened | What I changed |
+|---|---|
+| Autorouted before fixing the critical nets. The crystal ended up with a 14.9 mm trace | Crystal, buck loops and USB are settled by hand before anything else |
+| An MCU supply pin had no decoupling capacitor. One from the microSD sat close by and hid it | Each decoupling capacitor is checked against its own pin |
+| Chose a boot button that had zero stock | Stock is checked before a part is accepted |
+| Some ceramic capacitors fell below the required value at their working voltage | Capacitors are chosen from the manufacturer's DC bias curve |
+| Estimated 150 mm² for the two bucks. They needed 240 mm² | Zones were redrawn with real courtyards |
+| Placed the IMU at the exact centre of the board, too close to a buck | Moved it 2.83 mm, to be compensated in PX4 |
+| Added thermal vias under the 9 V buck that blocked the USB data lines on the other side | Moved or removed them. Vias are now checked on both sides |
+| Drew extra GND planes around the bucks, expecting an improvement. They only overlapped the general fill | The gain came from the solid connection to the pads, not from the extra shapes |
+
+## Still open
+
+- The 5 V buck overheats at full load without airflow.
+- The pinout has not been checked yet against the PX4 `board_config.h` of the reference board.
+- The stackup is assumed in the simulations and not yet defined in the board file.
+
+Back to the [README](../README.md)
