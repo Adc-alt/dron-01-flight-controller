@@ -22,7 +22,9 @@ Effect of the planes in simulation:
 |---|---|---|
 | 5 V buck, input loop inductance | 0.75 nH | 0.61 nH |
 | 9 V buck, input loop inductance | 1.03 nH | 0.68 nH |
-| 5 V buck, peak voltage at VIN | 51.0 V | 48.4 V |
+| 5 V buck, peak voltage at VIN | 55.2 V | 53.9 V |
+
+An earlier version of this page gave 51.0 V and 48.4 V. Those figures were too low, and [Mistakes](06-mistakes.md) explains why. Planes alone were not enough to reach my 50.4 V target: that took one more capacitor.
 
 ## 5 V selector and 3.3 V LDO
 

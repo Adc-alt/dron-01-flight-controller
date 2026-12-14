@@ -1,4 +1,4 @@
-# Placement and validation routing
+# Placement and routing
 
 ## Zones
 
@@ -18,6 +18,8 @@ Each converter copies the layout figure in its datasheet. TI asks for parts "as 
 | SW to inductor | 1.77 mm | 0.80 mm |
 | Bootstrap capacitor to CB | 0.61 mm | 0.82 mm |
 | Feedback divider to FB | 0.61 mm | 0.61 mm |
+
+On the 5 V buck, the part closest to the chip is a 100 nF capacitor, with the 10 µF one right behind it at 1.94 mm. [Simulations](05-simulations.md) explains why.
 
 The input capacitor matters most. The current in that loop is pulsed, and the area of the loop is the antenna.
 
@@ -46,5 +48,22 @@ What this phase uncovered:
 - Seven vias from the bucks and the IMU landed on MCU pins, on a resistor or on the USB-C connector, on the other side of the board. They all had to move.
 - The IMU bus went from two vias per net to one.
 - Moving the crystal group 1.4 mm cut one oscillator trace from 3.6 to 1.7 mm.
+
+## The rest of the board
+
+With the critical blocks fixed, the other 42 parts went around them and the remaining nets were routed. Board v14 has no DRC errors and nothing left unconnected.
+
+![The four routed layers of board v14](../img/routing.png)
+*All four layers seen from the top. Brown: traces. Green: 5 V. Blue: 3.3 V. Orange: battery. Pink: USB power. Grey: GND. The two solid GND planes are not shown.*
+
+| What | How it ended up |
+|---|---|
+| 3.3 V | A plane on inner layer 3, in one piece |
+| 5 V | A plane on inner layer 2, from the source selector to the connectors |
+| GND | Two full inner layers, plus the fill of the other layers and the stitching vias |
+| USB | D+ 45.6 mm and D− 42.9 mm, two vias each. The ESD protection was turned 180° so that the pair does not cross |
+| microSD | 29 to 40 mm depending on the line. At 50 MHz they do not need length matching |
+
+This time an automatic router did help with the plain signals. The difference with the first attempt is that everything critical was already routed and locked.
 
 Next: [Copper planes](04-planes.md)

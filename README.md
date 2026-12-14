@@ -2,8 +2,8 @@
 
 A 36 × 36 mm, 6-layer flight controller built around an STM32H743. This repo is the build log: what I decided, why, what the simulations said, and what I got wrong along the way.
 
-![Top and bottom renders of board v8](img/board.png)
-*Board v8, 13 December 2026. Left: top. Right: bottom, seen from below. 70 parts placed, 32 to go.*
+![Top and bottom renders of board v14](img/board.png)
+*Board v14, 14 December 2026. Left: top. Right: bottom, seen from below. All 102 parts placed and every net routed.*
 
 > **Status: work in progress.** The board has not been fabricated. Every electrical and thermal figure here comes from a simulation or a datasheet, not from a measurement.
 
@@ -22,11 +22,26 @@ To keep the number of unknowns low, the board copies the pinout, sensors, buses 
 | 1. Frame | Outline, holes, fixed connectors, zones | Done |
 | 2. Critical blocks | Both buck converters, IMU, MCU | Done |
 | 3. Validation routing | Only the risky areas, plus simulation | Done |
-| 4. Remaining placement | 42 parts | 10 placed, 32 to go |
-| 5. Remaining routing | Signals, remaining planes, stitching vias | Pending |
-| 6. Verification | Layout review and a second round of simulation | Pending |
+| 4. Remaining placement | The other 42 parts | Done |
+| 5. Remaining routing | Signals, 5 V and 3.3 V planes, stitching vias | Done |
+| 6. Verification | Second round of simulation, layout review, silkscreen | In progress |
 
 If a block does not fit or turns out to be noisy, I go back a phase.
+
+## What the simulations say
+
+![3D temperature map of the board on the bench](img/thermal-top.jpg)
+*3D finite element model of the board with 97 of its parts: 576,911 elements. On the bench, still air, 25 °C ambient, 1.59 W.*
+
+| Question | Result on v14 | Limit |
+|---|---|---|
+| Do the buck converters survive their own spikes? | Yes: 48.9 V and 45.9 V | 63 V and 70 V |
+| Does it stay cool in flight? | Yes: 59 °C in the hottest chip | 150 °C |
+| And on the bench, with no airflow? | Yes: 86 °C in the 5 V buck, 65 °C in the IMU | 150 °C and 85 °C |
+| And on the bench with a video transmitter? | **No**: the IMU passes 85 °C after 8 minutes | 85 °C |
+| Do the bucks disturb the IMU? | Borderline: 6.9 mV/mm² at its centre, 9.0 at the worst corner | 7 mV/mm² (my own limit) |
+
+How each number was obtained, and what it does not prove, is in [Simulations](docs/05-simulations.md).
 
 ## The board
 
@@ -45,17 +60,17 @@ If a block does not fit or turns out to be noisy, I go back a phase.
 
 1. [From autorouter to floorplan](docs/01-process.md): why I stopped routing and started again from the parts
 2. [Choosing the parts](docs/02-components.md): how the regulators shrank the board
-3. [Placement and validation routing](docs/03-layout.md): zones, buck loops, where the IMU goes
+3. [Placement and routing](docs/03-layout.md): zones, buck loops, where the IMU goes, the finished routing
 4. [Copper planes](docs/04-planes.md): which nets get one, and what the datasheets ask for
-5. [Simulations](docs/05-simulations.md): switching spikes, magnetic field at the IMU, temperature
+5. [Simulations](docs/05-simulations.md): switching spikes, magnetic field at the IMU, 3D temperature
 6. [Mistakes](docs/06-mistakes.md): what went wrong and what I changed
 
 ## Next
 
-- Place the remaining 32 parts, starting with the 100 nF capacitor next to the 5 V buck.
-- Repeat the thermal simulation with the 5 V selector and the 3.3 V LDO included.
-- Route D+/D−, distribute 5 V and 3.3 V, then run the final checks.
+- Simulate the voltage spike when the battery is plugged in.
+- Clean up the silkscreen, define the stackup in the board file and run the final checks.
+- Fabricate it, then measure: gyro noise with the bucks idle and at full load, and temperatures after 15 minutes on the bench.
 
 ## Tools
 
-KiCad 10, [FastHenry](https://www.fastfieldsolvers.com/) for loop inductance, ngspice for switching spikes, Elmer FEM for temperature, and [CopperHawk](https://github.com/copperhawk-pcb/copperhawk) for layout review.
+KiCad 10, [FastHenry](https://www.fastfieldsolvers.com/) for loop inductance, ngspice for switching spikes, [Elmer FEM](https://www.elmerfem.org/) for temperature, PyVista for the 3D views, and [CopperHawk](https://github.com/copperhawk-pcb/copperhawk) for layout review.

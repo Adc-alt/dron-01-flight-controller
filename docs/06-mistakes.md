@@ -10,10 +10,14 @@
 | Placed the IMU at the exact centre of the board, too close to a buck | Moved it 2.83 mm, to be compensated in PX4 |
 | Added thermal vias under the 9 V buck that blocked the USB data lines on the other side | Moved or removed them. Vias are now checked on both sides |
 | Drew extra GND planes around the bucks, expecting an improvement. They only overlapped the general fill | The gain came from the solid connection to the pads, not from the extra shapes |
+| Gave 48.4 V as the peak of the 5 V buck. The model left out the internal inductance of the input capacitor, and the correct estimate was 54 V, over my target | Added that inductance to the model and a 100 nF capacitor next to the chip. Now 48.9 V |
+| Used a thermal model of the bare board, with the chip temperature added by hand afterwards | Put the parts in the same 3D mesh and checked the heat balance of each chip |
+| Let the sides of the parts give off heat as if they were in open air. The board came out 8 °C too cold | The sides give off no heat in the model, which is the safe assumption |
 
 ## Still open
 
-- The 5 V buck overheats at full load without airflow.
+- The field of the 5 V buck is slightly over my own limit at one edge of the IMU.
+- With a video transmitter and no airflow, the IMU overheats after 8 minutes.
 - The pinout has not been checked yet against the PX4 `board_config.h` of the reference board.
 - The stackup is assumed in the simulations and not yet defined in the board file.
 

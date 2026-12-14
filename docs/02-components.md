@@ -39,4 +39,4 @@ A ceramic capacitor loses capacitance when DC voltage is applied. A part that lo
 | VCAP pins of the MCU | 2.2 µF ± 20 % | 2.3 µF |
 | MCU bulk capacitor | ≥ 3.76 µF | 6.16 µF |
 
-Next: [Placement and validation routing](03-layout.md)
+Next: [Placement and routing](03-layout.md)
