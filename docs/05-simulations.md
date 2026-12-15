@@ -15,6 +15,28 @@ The target is 80 % of the absolute maximum. With a full 6S battery, 25.2 V, the 
 
 The 5 V buck got there thanks to a 100 nF capacitor next to its pins. Without it, the peak was 54 V. A large ceramic capacitor has its own internal inductance, and a small one beside the chip gives the fast current a shorter way round.
 
+## Plugging in the battery
+
+**Without an electrolytic capacitor at the input, plugging in a full 6S battery takes the board to about 49 V, and up to 54 V with short leads.** With an electrolytic of 100 µF or more, it stays at 26 to 29 V. The fix is in what gets connected to the board, not in the board.
+
+![Board input voltage when a 6S battery is plugged in](../img/hotplug.png)
+
+The battery leads behave like an inductor, and the ceramic capacitors at the input have almost no losses. When the connector touches, the current rises to about 190 A and the voltage overshoots the battery, like a spring. The TVS diode clamps, but at that current its own voltage rises too.
+
+| How the battery is connected | Peak at the input | Limit |
+|---|---|---|
+| Straight to the board pads, no electrolytic | 38–54 V | 50 V (input capacitors) |
+| Same, with capacitors that lose more capacitance | up to 62 V | 63 V (5 V buck) |
+| To the ESC with its 470 µF electrolytic, board through the ESC cable | 25.9 V | 50 V |
+| To the ESC without an electrolytic | 45.4 V | 50 V |
+| Straight to the board, with a 100 µF electrolytic | 28.6 V | 50 V |
+| Full 4S, straight, no electrolytic | 37.9 V | 50 V |
+
+- **The TVS survives:** it takes up to 43 A and 6.4 mJ. ST rates the SMAJ26A at 43 A for an 8/20 µs pulse (DS1251, table 2), so it is at its limit in current and well within it in energy.
+- **The rule:** the battery never goes in without a 35 V, 100 µF or larger, low-ESR electrolytic next to the input. Most 4-in-1 ESCs ship with one. If the battery is soldered to the board, one goes on the same pads.
+
+The model, in ngspice: battery and leads between 100 and 400 nH and 15 and 60 mΩ; the contact closes in 10 ns with no spark and no bounce, which is the worst case; three shapes for the DC bias curve of the 10 µF capacitors, since only their value at 25.2 V is known; the TVS from ST's 8/20 µs data. Without the TVS, the model matches the exact RLC formula: 0.3161 V against 0.3160 V.
+
 ## Magnetic field at the IMU
 
 ![Near magnetic field of each buck converter](../img/near-field.png)

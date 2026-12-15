@@ -36,6 +36,7 @@ If a block does not fit or turns out to be noisy, I go back a phase.
 | Question | Result on v14 | Limit |
 |---|---|---|
 | Do the buck converters survive their own spikes? | Yes: 48.9 V and 45.9 V | 63 V and 70 V |
+| Does it survive plugging in a full 6S battery? | Only with an electrolytic capacitor at the input: 27 V. Without one, up to 54 V | 50 V (input capacitors) |
 | Does it stay cool in flight? | Yes: 59 °C in the hottest chip | 150 °C |
 | And on the bench, with no airflow? | Yes: 86 °C in the 5 V buck, 65 °C in the IMU | 150 °C and 85 °C |
 | And on the bench with a video transmitter? | **No**: the IMU passes 85 °C after 8 minutes | 85 °C |
@@ -62,12 +63,11 @@ How each number was obtained, and what it does not prove, is in [Simulations](do
 2. [Choosing the parts](docs/02-components.md): how the regulators shrank the board
 3. [Placement and routing](docs/03-layout.md): zones, buck loops, where the IMU goes, the finished routing
 4. [Copper planes](docs/04-planes.md): which nets get one, and what the datasheets ask for
-5. [Simulations](docs/05-simulations.md): switching spikes, magnetic field at the IMU, 3D temperature
+5. [Simulations](docs/05-simulations.md): switching spikes, battery hot-plug, magnetic field at the IMU, 3D temperature
 6. [Mistakes](docs/06-mistakes.md): what went wrong and what I changed
 
 ## Next
 
-- Simulate the voltage spike when the battery is plugged in.
 - Clean up the silkscreen, define the stackup in the board file and run the final checks.
 - Fabricate it, then measure: gyro noise with the bucks idle and at full load, and temperatures after 15 minutes on the bench.
 
