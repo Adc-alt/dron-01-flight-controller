@@ -33,16 +33,16 @@ If a block does not fit or turns out to be noisy, I go back a phase.
 ![3D temperature map of the board on the bench](img/thermal-top.jpg)
 *3D finite element model of the board with 97 of its parts: 576,911 elements. On the bench, still air, 25 °C ambient, 1.59 W.*
 
-| Question | Result on v14 | Limit |
+| Question | Result | Limit |
 |---|---|---|
-| Do the buck converters survive their own spikes? | Yes: 48.9 V and 45.9 V | 63 V and 70 V |
+| Do the buck converters survive their own spikes? | Yes: 48.9 V and 48.1 V | 63 V both |
 | Does it survive plugging in a full 6S battery? | Yes, with a 470 µF electrolytic soldered on the battery pads: 25.7 V. Without one, up to 54 V | 50 V (input capacitors) |
 | Does it stay cool in flight? | Yes: 59 °C in the hottest chip | 150 °C |
 | And on the bench, with no airflow? | Yes: 86 °C in the 5 V buck, 65 °C in the IMU | 150 °C and 85 °C |
 | And on the bench with a video transmitter? | **No**: the IMU passes 85 °C after 8 minutes | 85 °C |
 | Do the bucks disturb the IMU? | Borderline: 6.9 mV/mm² at its centre, 9.0 at the worst corner | 7 mV/mm² (my own limit) |
 
-The simulations were run on v14. Since then v15 to v17 changed the silkscreen, how tracks enter their pads, and the 9 V buck (now 2 A). The 9 V buck rows are the ones still to redo.
+The simulations were run on v14. v15 to v17 changed the silkscreen, how tracks enter their pads, and the 9 V buck (now 2 A), so the 9 V buck spike and the thermal cases were run again on v17.
 
 How each number was obtained, and what it does not prove, is in [Simulations](docs/05-simulations.md).
 
@@ -70,7 +70,6 @@ How each number was obtained, and what it does not prove, is in [Simulations](do
 
 ## Next
 
-- Redo the switching spike and temperature runs of the 9 V buck at its new current, define the stackup in the board file and run the final checks.
 - Fabricate it, then measure: gyro noise with the bucks idle and at full load, and temperatures after 15 minutes on the bench.
 
 ## Tools

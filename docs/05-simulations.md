@@ -1,6 +1,6 @@
 # Simulations
 
-These are estimates to decide the layout, not measurements. They use the real copper of board v14, with every part placed and routed.
+These are estimates to decide the layout, not measurements. They use the real copper of board v14, with every part placed and routed. The 9 V buck runs were repeated on v17.
 
 ## Switching spikes
 
@@ -9,7 +9,7 @@ FastHenry gives the loop inductance and ngspice the spike, with the TVS clamping
 | Regulator | Peak at SW | Peak at VIN | My target | Absolute maximum |
 |---|---|---|---|---|
 | 5 V buck, 3.5 A | 47.1 V | 48.9 V | 50.4 V | 63 V |
-| 9 V buck, 1 A | 45.1 V | 45.9 V | 56 V | 70 V |
+| 9 V buck, 2 A (v17) | 43.4 V | 48.1 V | 50.4 V | 63 V |
 
 The target is 80 % of the absolute maximum. With a full 6S battery, 25.2 V, the peaks at VIN are 32.0 V and 28.5 V.
 
@@ -75,7 +75,14 @@ What this does not prove: the TDK limit stops at 1 MHz, just below the switching
 | IMU (U7) | 38 | 65 | 48 | **88** | 62 | 85 |
 | Barometer (U8) | 36 | 63 | 43 | 82 | 54 | 85 |
 
-These runs are on v14, where the 9 V buck was an LMR51610 at 0.8 A. In v17 it is rated 2 A, but the video connector passes 1 A per contact, which gives about 0.7 W of loss in the buck and its inductor against 0.96 W in the v14 case, in a package that sheds heat better. So the video columns should not get worse. A 2 A load on the 9 V rail has not been simulated.
+These runs are on v14, where the 9 V buck was an LMR51610 at 0.8 A. In v17 it is an LMR51635 rated 2 A, but the video connector passes 1 A per contact, so I ran the cases again on v17 with 1 A: 0.73 W in the buck (switching loss estimated for 2 A and kept whole, on the safe side) and 0.12 W in its inductor.
+
+| °C inside the chip, v14 → v17 | In flight | With video, in flight | With video, on the bench | Everything at maximum, in flight |
+|---|---|---|---|---|
+| 9 V buck (U9) | 41 → 41 | 95 → 87 | 136 → 127 | 109 → 102 |
+| IMU (U7) | 38 → 38 | 48 → 48 | **88 → 87** | 62 → 61 |
+
+The buck runs cooler at a higher current because its package moves heat into the board better (24.1 °C/W from junction to board, against 36.6). The IMU on the bench with video is still over 85 °C, so that case still needs a fan.
 
 On a 40 °C day, add about 15 °C. With everything at maximum and no airflow, 4.41 W, almost every chip goes over its limit. That is not a real use case, but it has to be avoided on the bench.
 
