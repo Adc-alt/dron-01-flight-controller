@@ -41,4 +41,18 @@ A ceramic capacitor loses capacitance when DC voltage is applied. A part that lo
 | VCAP pins of the MCU | 2.2 µF ± 20 % | 2.3 µF |
 | MCU bulk capacitor | ≥ 3.76 µF | 6.16 µF |
 
+## Pinout against PX4
+
+I checked every MCU pin against the stock PX4 target for the MicoAir743-Lite (`boards/micoair/h743-lite`, main branch): the board config, timers, SPI, I2C, NuttX board header and sensor start script. Everything matches, so the stock firmware runs on this board.
+
+| Block | Pins | Result |
+|---|---|---|
+| Motors M1 to M4 | PE14, PE13, PE11, PE9 on TIM1, with DMA for DShot | Outputs 1 to 4 |
+| IMU | SPI3: PB3, PB4, PD6, chip select PD4, data ready PD5 | Same bus and pins |
+| Barometer | I2C2 on PB10/PB11, address 0x77 | Same |
+| Serial ports | TELEM1, TELEM2, TELEM3, GPS1, RC and a spare RX on their USARTs | Same |
+| Video transmitter | USART2 on PA2/PA3 | PX4 calls this port GPS2, so the MSP OSD goes there |
+
+Known differences: the RTS/CTS lines of TELEM2 are PWM outputs 13 and 14 in the stock target, so flow control needs a custom target. The battery divider is 1:21.00 against the 21.12 PX4 ships with.
+
 Next: [Placement and routing](03-layout.md)
