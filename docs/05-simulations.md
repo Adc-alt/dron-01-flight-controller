@@ -75,6 +75,8 @@ What this does not prove: the TDK limit stops at 1 MHz, just below the switching
 | IMU (U7) | 38 | 65 | 48 | **88** | 62 | 85 |
 | Barometer (U8) | 36 | 63 | 43 | 82 | 54 | 85 |
 
+These runs are on v14, where the 9 V buck was an LMR51610 at 0.8 A. In v17 it is rated 2 A, but the video connector passes 1 A per contact, which gives about 0.7 W of loss in the buck and its inductor against 0.96 W in the v14 case, in a package that sheds heat better. So the video columns should not get worse. A 2 A load on the 9 V rail has not been simulated.
+
 On a 40 °C day, add about 15 °C. With everything at maximum and no airflow, 4.41 W, almost every chip goes over its limit. That is not a real use case, but it has to be avoided on the bench.
 
 ![Margin of each chip against its maximum](../img/thermal-margin.png)

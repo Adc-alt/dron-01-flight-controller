@@ -18,6 +18,8 @@ A buck converter stores energy in the inductor on every cycle. Switching faster 
 
 The video transmitter connector needs 9 V. A second LMR38020 worked in the schematic and did not fit on the board. The LMR51610 in SOT-23-6 did. Its inductor is sized for the peak current in flight, not for a short circuit on the output, so the short-circuit case is on the bench test list.
 
+In v17 it became an LMR51635, the same chip as the 5 V buck, in the same SOT-23-6 size. The LMR51610 is a 1 A part, and the reference board gives its video port 9 V at 2 A. A digital video system with a camera can draw more than 1 A at 9 V. The new inductor is a 4.7 µH, 4 × 4 mm part rated 6.3 A, above the 6.0 A maximum current limit of the chip. The output needs four 22 µF capacitors: three fit next to the inductor and the fourth sits on pin 1 of the video connector. The connector itself passes 1 A per contact, so a transmitter that needs more, like the DJI O4 Pro, is wired to the battery pads. A jumper to choose between 9 V and the battery on that pin was planned, but there was no room for it.
+
 ## Other changes that freed space
 
 | Before | After |

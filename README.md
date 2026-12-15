@@ -2,8 +2,8 @@
 
 A 36 × 36 mm, 6-layer flight controller built around an STM32H743. This repo is the build log: what I decided, why, what the simulations said, and what I got wrong along the way.
 
-![Top and bottom renders of board v14](img/board.png)
-*Board v14, 14 December 2026. Left: top. Right: bottom, seen from below. All 102 parts placed and every net routed.*
+![Top and bottom renders of board v17](img/board.png)
+*Board v17, 15 December 2026. Left: top. Right: bottom, seen from below. All 104 parts placed and every net routed.*
 
 > **Status: work in progress.** The board has not been fabricated. Every electrical and thermal figure here comes from a simulation or a datasheet, not from a measurement.
 
@@ -42,6 +42,8 @@ If a block does not fit or turns out to be noisy, I go back a phase.
 | And on the bench with a video transmitter? | **No**: the IMU passes 85 °C after 8 minutes | 85 °C |
 | Do the bucks disturb the IMU? | Borderline: 6.9 mV/mm² at its centre, 9.0 at the worst corner | 7 mV/mm² (my own limit) |
 
+The simulations were run on v14. Since then v15 to v17 changed the silkscreen, how tracks enter their pads, and the 9 V buck (now 2 A). The 9 V buck rows are the ones still to redo.
+
 How each number was obtained, and what it does not prove, is in [Simulations](docs/05-simulations.md).
 
 ## The board
@@ -52,7 +54,7 @@ How each number was obtained, and what it does not prove, is in [Simulations](do
 | IMU | ICM-45686 | Top side, near the centre, with its own LDO (TPS7A20) |
 | Barometer | SPA06-003 | In the corner furthest from the bucks |
 | 5 V buck | LMR51635 | 1.1 MHz. 2 A load budget |
-| 9 V buck | LMR51610 | 8.8 V, 0.8 A, for the video transmitter |
+| 9 V buck | LMR51635 | 8.8 V, 2 A, for the video transmitter. The connector passes 1 A per contact |
 | 5 V source selection | TPS2116 | Buck first, USB as fallback |
 | 3.3 V | AP7361C | MCU, microSD, LED |
 | Input | 2S to 6S battery, SMAJ26A TVS | Clamps at 42.1 V |
@@ -68,7 +70,7 @@ How each number was obtained, and what it does not prove, is in [Simulations](do
 
 ## Next
 
-- Clean up the silkscreen, define the stackup in the board file and run the final checks.
+- Redo the switching spike and temperature runs of the 9 V buck at its new current, define the stackup in the board file and run the final checks.
 - Fabricate it, then measure: gyro noise with the bucks idle and at full load, and temperatures after 15 minutes on the bench.
 
 ## Tools

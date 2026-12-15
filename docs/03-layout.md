@@ -66,4 +66,20 @@ With the critical blocks fixed, the other 42 parts went around them and the rema
 
 This time an automatic router did help with the plain signals. The difference with the first attempt is that everything critical was already routed and locked.
 
+## Details that make it look hand-routed
+
+Versions 15 and 16 changed nothing electrical. They fixed what a reviewer notices first.
+
+| Version | What changed |
+|---|---|
+| v15 | Silkscreen: labels only on connectors, the MCU and a few parts that need them, none over pads |
+| v16 | Every track leaves its pad straight, through an end or a side, and only then turns 45°. No track enters through a corner |
+| v16 | A via next to a pad sits on the pad axis: pad, short straight track, via. No elbow when there is room for a straight line |
+
+Both rules are checked by script on the whole board, not by eye.
+
+## The 9 V buck at 2 A (v17)
+
+The new inductor is 4 × 4 mm instead of 3 × 3, so the block had to be laid out again in the same corner. The inductor now sits over the slot of a USB-C shell leg, which passes between its two pads. The leg must not stick out of the top side, which is on the list for the fabrication check. Three output capacitors stay next to the inductor and the fourth moved to pin 1 of the video connector, with the 9 V track coming straight down into the pin. Making room for it meant moving three nearby vias and passing one microSD line between the pads of that capacitor.
+
 Next: [Copper planes](04-planes.md)

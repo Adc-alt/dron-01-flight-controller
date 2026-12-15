@@ -8,6 +8,8 @@
 | Some ceramic capacitors fell below the required value at their working voltage | Capacitors are chosen from the manufacturer's DC bias curve |
 | Estimated 150 mm² for the two bucks. They needed 240 mm² | Zones were redrawn with real courtyards |
 | Placed the IMU at the exact centre of the board, too close to a buck | Moved it 2.83 mm, to be compensated in PX4 |
+| Sized the 9 V rail at 0.8 A, enough for an analog transmitter but not for a digital one with its camera | v17: LMR51635, rated 2 A, same as the reference board |
+| Tracks entered some pads diagonally through a corner, and vias next to pads needed a short elbow | v16: straight out of the pad, then 45°; vias on the pad axis. Both checked by script |
 | Added thermal vias under the 9 V buck that blocked the USB data lines on the other side | Moved or removed them. Vias are now checked on both sides |
 | Drew extra GND planes around the bucks, expecting an improvement. They only overlapped the general fill | The gain came from the solid connection to the pads, not from the extra shapes |
 | Gave 48.4 V as the peak of the 5 V buck. The model left out the internal inductance of the input capacitor, and the correct estimate was 54 V, over my target | Added that inductance to the model and a 100 nF capacitor next to the chip. Now 48.9 V |
