@@ -36,7 +36,7 @@ If a block does not fit or turns out to be noisy, I go back a phase.
 | Question | Result on v14 | Limit |
 |---|---|---|
 | Do the buck converters survive their own spikes? | Yes: 48.9 V and 45.9 V | 63 V and 70 V |
-| Does it survive plugging in a full 6S battery? | Only with an electrolytic capacitor at the input: 27 V. Without one, up to 54 V | 50 V (input capacitors) |
+| Does it survive plugging in a full 6S battery? | Yes, with a 470 µF electrolytic soldered on the battery pads: 25.7 V. Without one, up to 54 V | 50 V (input capacitors) |
 | Does it stay cool in flight? | Yes: 59 °C in the hottest chip | 150 °C |
 | And on the bench, with no airflow? | Yes: 86 °C in the 5 V buck, 65 °C in the IMU | 150 °C and 85 °C |
 | And on the bench with a video transmitter? | **No**: the IMU passes 85 °C after 8 minutes | 85 °C |

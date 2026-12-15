@@ -33,7 +33,8 @@ The battery leads behave like an inductor, and the ceramic capacitors at the inp
 | Full 4S, straight, no electrolytic | 37.9 V | 50 V |
 
 - **The TVS survives:** it takes up to 43 A and 6.4 mJ. ST rates the SMAJ26A at 43 A for an 8/20 µs pulse (DS1251, table 2), so it is at its limit in current and well within it in energy.
-- **The rule:** the battery never goes in without a 35 V, 100 µF or larger, low-ESR electrolytic next to the input. Most 4-in-1 ESCs ship with one. If the battery is soldered to the board, one goes on the same pads.
+- **The decision:** a 470 µF, 35 V low-impedance electrolytic (Rubycon 35ZLH470MEFC10X16, 10 × 16 mm) is part of the bill of materials as a loose part. It is soldered on the battery pads together with the battery leads, legs kept short, the way commercial flight controllers ship it. With it, the peak stays at 25.7 V. When the board is fed from a 4-in-1 ESC, the ESC's own electrolytic does the job and this one is left out.
+- **Why it is not on the board:** there is no 9 × 5 mm slot left for a 33 µF polymer tantalum, which would give 31 to 37 V. The 5 mm aluminium part that does fit only brings the peak down to 39 to 49 V, barely better than nothing.
 
 The model, in ngspice: battery and leads between 100 and 400 nH and 15 and 60 mΩ; the contact closes in 10 ns with no spark and no bounce, which is the worst case; three shapes for the DC bias curve of the 10 µF capacitors, since only their value at 25.2 V is known; the TVS from ST's 8/20 µs data. Without the TVS, the model matches the exact RLC formula: 0.3161 V against 0.3160 V.
 
