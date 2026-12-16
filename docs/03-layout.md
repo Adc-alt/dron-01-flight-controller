@@ -134,4 +134,8 @@ A last review against what a drone board needs found four gaps. v22 fixes three 
 
 The IMU's reserved pins were checked too: the datasheet allows them unconnected. DRC with schematic parity: nothing unconnected and no parity errors. The board has 351 vias and 356 teardrops. The simulations were not run again: no power part or IMU part moves, and the new tracks carry slow signals.
 
+## Buck ground fix (v23)
+
+v23 changes only the top-side copper fill around the 9 V buck. Its GND pin and the ground pads of its capacitors now connect solid instead of through thermal-relief spokes, and a 9 V output plane joins the inductor to its output capacitors. No part or track moves. DRC with schematic parity is the same as v22. Details in [Copper planes](04-planes.md).
+
 Next: [Copper planes](04-planes.md)
