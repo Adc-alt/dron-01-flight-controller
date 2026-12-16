@@ -16,6 +16,17 @@ Planes go where the current is high: battery, ground, switch node and regulator 
 
 The switch node is a compromise. More copper cools the chip better, but it also radiates more. I kept it small.
 
+### State in v22
+
+![Buck converter planes in v22, top and bottom sides, each plane outlined and named](../img/buck-planes-v22.jpg)
+
+The first image in this section shows the v7 planes. Since then the 9 V block changed, so this is where each plane stands in v22:
+
+- **5 V buck (U3):** its own planes for the battery input, switch node, ground and 5 V output, plus a ground plane under its output capacitors. The power selector after it has planes for the buck output, USB VBUS and the selected 5 V.
+- **9 V buck (U9):** only the battery input has a plane. The block was laid out again in v17 for a larger 4 × 4 mm inductor. Since then the switch node and the 9 V output run as 0.6 mm tracks on the top side, and the output reaches the video connector on inner layer 2 at 0.6 mm. Its ground is the general top-side pour. The table above, which lists a 9 V plane, describes v7.
+- **Bottom side:** battery from the pads to the ESC connector, ground for the TVS diode, and USB VBUS.
+- **Inner layer 3:** a 16 × 13 mm battery island under both bucks.
+
 Effect of the planes in simulation:
 
 | | Without planes | With planes |

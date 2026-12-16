@@ -53,6 +53,14 @@ I checked every MCU pin against the stock PX4 target for the MicoAir743-Lite (`b
 | Serial ports | TELEM1, TELEM2, TELEM3, GPS1, RC and a spare RX on their USARTs | Same |
 | Video transmitter | USART2 on PA2/PA3 | PX4 calls this port GPS2, so the MSP OSD goes there |
 
+From v22, PE5 drives the LED strip connector. In the stock target it is PWM output 9, so the strip needs the `neopixel` driver in a custom target. The spare UART receive pin (PE0) stays unconnected; an SBUS receiver goes on the RC port.
+
 Known differences: the RTS/CTS lines of TELEM2 are PWM outputs 13 and 14 in the stock target, so flow control needs a custom target. The battery divider is 1:21.00 against the 21.12 PX4 ships with.
+
+## Debug and boot
+
+I checked the debug connector and the boot button against ST's AN4938. The debug connector J1 is a 4-pin JST SH with 3.3 V, SWDIO, SWCLK and GND. It needs no external resistors, because SWDIO has an internal pull-up and SWCLK an internal pull-down (§6.3.3). The boot button SW1 pulls BOOT0 to 3.3 V, and a 10 kΩ resistor holds it low otherwise, as in Fig. 14.
+
+ST's reference connector also carries NRST, and J1 does not. Without it the debugger cannot connect while the MCU is held in reset. If a firmware locks out the debug port, hold SW1 while plugging in USB: the MCU starts in its DFU bootloader. SWO is not available because PB3 is the IMU's SPI clock.
 
 Next: [Placement and routing](03-layout.md)

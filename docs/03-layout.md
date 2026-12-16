@@ -82,4 +82,56 @@ Both rules are checked by script on the whole board, not by eye.
 
 The new inductor is 4 × 4 mm instead of 3 × 3, so the block had to be laid out again in the same corner. The inductor now sits over the slot of a USB-C shell leg, which passes between its two pads. The leg must not stick out of the top side, which is on the list for the fabrication check. Three output capacitors stay next to the inductor and the fourth moved to pin 1 of the video connector, with the 9 V track coming straight down into the pin. Making room for it meant moving three nearby vias and passing one microSD line between the pads of that capacitor.
 
+## Layout techniques (v20)
+
+Which techniques from professional boards this one uses, and why it skips the rest.
+
+| Technique | Status | Detail |
+|---|---|---|
+| Copper planes and pours | Done | Solid GND on inner layers 1 and 4 (1088 mm² each). Inner layer 3 carries 3.3 V and the battery; inner layer 2 carries GND and 5 V. Top and bottom have a GND pour plus power islands |
+| Via stitching | Done | 348 vias, 179 of them GND. 128 GND vias carry no track: they only stitch the pours to the inner GND planes |
+| Teardrops | Done in v20 | 351 teardrops on vias and through-hole pads, with KiCad's default shape. None on SMD pads: on 0402 parts and the 0.5 mm pitch LQFP the extra copper unbalances the solder joint and can make a part tombstone. Design rule check unchanged from v19 |
+| Length matching (serpentines) | Not needed | USB Full Speed: D+ and D− differ by 2.1 mm, about 14 ps. microSD at up to 50 MHz: 11 mm spread, about 70 ps against a 20 ns period. IMU SPI: 8.9 to 10.6 mm. A serpentine would only add crosstalk and take up space |
+
+Larger 0.3 mm vias would make the board cheaper to build, but 34 vias would end up under 0.2 mm from nearby copper and 12 via pairs would be too close. That means rerouting half the board centre, so the 0.2 mm vias stay.
+
+## Pad entries, reviewed again (v21)
+
+The v16 rows above claimed that every track left its pad straight. That was wrong. The checks only looked at the first segment, so they missed a track that left an IMU pad sideways and came back diagonally across it. v21 is a full second pass over the whole board.
+
+The rule, as checked now: a track leaves along the pad axis, runs straight for at least 0.1 mm past the pad edge, and only then turns, by 45°. No 90° turn next to a pad, no track heading back towards its pad, and no track grazing its own pad. A via next to a pad sits on the pad axis.
+
+A new audit follows every track for 1.2 mm from each pad, on all six layers. It reported 229 findings on v19 and 14 on v21.
+
+| Change from v19 to v21 | Count |
+|---|---|
+| Pad entries rerouted | about 40 |
+| 90° corners turned into 45° mitres | about 70 |
+| Fixes done by hand | 35 |
+| Segments at an odd angle squared to 0/45/90° | 11 |
+| Vias moved onto the pad axis | 2 |
+
+No part moves, so the placement file stays the same. DRC is the same as v19: nothing unconnected.
+
+The 14 findings left are forced, and each one has a reason:
+
+- One IMU pad has only 0.06 mm of straight track before the bend. A ground via sits 0.15 mm away and cannot move, because tracks on two other layers box it in.
+- Three pads keep a side exit: the pad end runs into a neighbour via, or the pin is the corner pin of the LQFP.
+- Five power pads are 0.13 to 0.25 mm off the pad axis, because a neighbour track or via is at minimum clearance. One of them is deliberate: the 9 V track drops in a straight line to the connector pin.
+- Two +5 V vias keep a short 45° leg, because on the pad axis they would hit a neighbour track.
+- Two shapes are deliberate: the U-shaped link between the two D− pads of the USB-C connector, and the wide +BATT strap between two regulator pins.
+
+v21 is the version sent for a quote. The simulations were not run again: no part moves, the via count is the same (348), the net that changes most changes by 1.6 mm (an I²C line), and the USB pair changes by 0.03 mm.
+
+## Final review fixes (v22)
+
+A last review against what a drone board needs found four gaps. v22 fixes three of them and documents the fourth.
+
+- **I2C1 pull-ups.** The GPS connector carries the compass bus, and many GPS modules have no pull-ups of their own. Two 4.7 kΩ resistors to 3.3 V now sit on that bus, one next to the connector and one on the SDA track. On a bus of about 30 mm their position does not matter.
+- **LED strip output.** The LED pin of the LED/buzzer connector was unconnected. It now goes to PE5 (TIM15_CH1) for a WS2812 strip, on a straight bottom-side track. To make room, the buzzer track hops to inner layer 2 between two vias and one ground via moved.
+- **Forward arrow.** The top silkscreen now has an arrow and "FWD" pointing at the GPS connector edge. With the board mounted that way, PX4's stock IMU rotation is correct.
+- **SBUS stays open.** The only free UART receive pin is PE0, and it has no free escape route: two I²C tracks, a TELEM2 via and the boot pin box it in. An SBUS receiver goes on the RC connector instead, where PX4 detects it.
+
+The IMU's reserved pins were checked too: the datasheet allows them unconnected. DRC with schematic parity: nothing unconnected and no parity errors. The board has 351 vias and 356 teardrops. The simulations were not run again: no power part or IMU part moves, and the new tracks carry slow signals.
+
 Next: [Copper planes](04-planes.md)
