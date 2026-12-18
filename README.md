@@ -107,6 +107,7 @@ The spike, field and thermal runs use the copper of v14, and the 9 V buck cases 
 | 4 | [Copper planes](docs/04-planes.md) | Which nets get a plane, and what the datasheets ask for |
 | 5 | [Simulations](docs/05-simulations.md) | Switching spikes, battery hot-plug, magnetic field at the IMU, 3D temperature |
 | 6 | [Mistakes](docs/06-mistakes.md) | What went wrong, what changed, and what is still open |
+| 7 | [How to run these simulations](docs/07-simulation-guide.md) | The method step by step, to repeat it on your own board |
 
 ## Revision history
 
@@ -137,7 +138,7 @@ The spike, field and thermal runs use the copper of v14, and the 9 V buck cases 
 
 | Path | Contents |
 |---|---|
-| `docs/` | The six design documents listed above |
+| `docs/` | The seven documents listed above |
 | `img/` | Renders, layout captures and simulation plots |
 
 The KiCad project files are not published.

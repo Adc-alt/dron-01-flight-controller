@@ -2,6 +2,8 @@
 
 These are estimates to decide the layout, not measurements. They use the real copper of board v14, with every part placed and routed. The 9 V buck runs were repeated on v17.
 
+To do the same on your own board, see [How to run these simulations](07-simulation-guide.md).
+
 ## Switching spikes
 
 FastHenry gives the loop inductance and ngspice the spike, with the TVS clamping at 42.1 V and 1 ns edges. TI does not publish the edge speed, so 1 ns is an assumption.
