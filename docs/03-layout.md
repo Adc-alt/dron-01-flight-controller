@@ -64,9 +64,9 @@ With the critical blocks fixed, the other 42 parts went around them and the rema
 | USB | D+ 45.6 mm and D− 42.9 mm, two vias each. The ESD protection was turned 180° so that the pair does not cross |
 | microSD | 29 to 40 mm depending on the line. At 50 MHz they do not need length matching |
 
-This time an automatic router did help with the plain signals. The difference with the first attempt is that everything critical was already routed and locked.
+The difference with the first attempt is that everything critical was already routed and locked before the plain signals went in.
 
-## Details that make it look hand-routed
+## Routing details
 
 Versions 15 and 16 changed nothing electrical. They fixed what a reviewer notices first.
 

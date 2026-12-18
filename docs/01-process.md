@@ -1,8 +1,8 @@
-# From autorouter to floorplan
+# Design process
 
-## First attempt: let the autorouter decide
+## First attempt: route everything at once
 
-With all the parts on the board, I ran Freerouting on different layer counts.
+With all the parts on the board, I tried a complete routing pass on different layer counts.
 
 | Stackup | Result |
 |---|---|
@@ -13,7 +13,7 @@ With all the parts on the board, I ran Freerouting on different layer counts.
 
 Six layers stayed: signal, GND, signal, power, GND, signal. Every signal layer has a ground plane next to it. Eight layers would not help, because the bottleneck is getting out of the MCU pins, not the space inside the board.
 
-The 6-layer board was "finished", but it was not good. The autorouter closes connections and knows nothing about the circuit. It gave the crystal a 14.9 mm trace with other nets running underneath, and it dropped vias right against the MCU pads.
+The 6-layer board was "finished", but it was not good. Closing every connection says nothing about the circuit. The crystal had a 14.9 mm trace with other nets running underneath, and vias sat right against the MCU pads.
 
 ## The turn: stop routing
 
